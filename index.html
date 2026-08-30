@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأناقة - Elegance Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <audio id="bgAudio" loop autoplay>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicToggle" class="music-btn" title="تشغيل / إيقاف الموسيقى">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <div class="discount-banner">
+        <p>✨ خصم خاص 20% بمناسبة الافتتاح! استخدم كود: <span>ELEGANCE20</span> ✨</p>
+    </div>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>متجر الأناقة</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="active">الرئيسية</a>
+            <a href="#casual">كاجوال</a>
+            <a href="#classic">كلاسيك</a>
+            <a href="#sports">رياضي</a>
+        </nav>
+        <div class="cart-icon-wrapper" onclick="toggleCartModal()">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cartCount" class="cart-badge">0</span>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h2>تسوق بأناقة وهدوء</h2>
+            <p>اكتشف أحدث صيحات الموضة العصرية والكلاسيكية بأعلى جودة.</p>
+        </div>
+        <div class="video-container">
+            <video autoplay muted loop playsinline id="promoVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-fashion-model-in-a-stylish-outfit-41318-large.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section id="casual" class="category-section">
+        <h2 class="section-title">قسم الملابس الكاجوال (Casual)</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" alt="تيشيرت قطن">
+                    <span class="tag">خصم 20%</span>
+                </div>
+                <div class="product-info">
+                    <h3>تيشيرت قطن عصري</h3>
+                    <p class="price"><span class="old-price">450 ج.م</span> 360 ج.م</p>
+                    <div class="size-selector">
+                        <label>اختر المقاس:</label>
+                        <select class="size-select">
+                            <option value="S">Small (S)</option>
+                            <option value="M" selected>Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">X-Large (XL)</option>
+                        </select>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('تيشيرت قطن عصري', 360, this)">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1542272604-780c36856d62?w=500" alt="بنطلون جينز">
+                </div>
+                <div class="product-info">
+                    <h3>بنطلون جينز أزرق</h3>
+                    <p class="price">550 ج.م</p>
+                    <div class="size-selector">
+                        <label>اختر المقاس:</label>
+                        <select class="size-select">
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L" selected>Large (L)</option>
+                            <option value="XL">X-Large (XL)</option>
+                        </select>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('بنطلون جينز أزرق', 550, this)">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="classic" class="category-section">
+        <h2 class="section-title">قسم الملابس الكلاسيكية (Classic)</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500" alt="قميص كلاسيك">
+                </div>
+                <div class="product-info">
+                    <h3>قميص كلاسيك فاخر</h3>
+                    <p class="price">480 ج.م</p>
+                    <div class="size-selector">
+                        <label>اختر المقاس:</label>
+                        <select class="size-select">
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">X-Large (XL)</option>
+                        </select>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('قميص كلاسيك فاخر', 480, this)">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500" alt="بدلة كلاسيك">
+                    <span class="tag">الأكثر مبيعاً</span>
+                </div>
+                <div class="product-info">
+                    <h3>بدلة كلاسيكية أنيقة</h3>
+                    <p class="price"><span class="old-price">1800 ج.م</span> 1450 ج.م</p>
+                    <div class="size-selector">
+                        <label>اختر المقاس:</label>
+                        <select class="size-select">
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L" selected>Large (L)</option>
+                            <option value="XL">X-Large (XL)</option>
+                        </select>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('بدلة كلاسيكية أنيقة', 1450, this)">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="sports" class="category-section">
+        <h2 class="section-title">قسم الملابس الرياضية (Sports)</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=500" alt="طقم رياضي">
+                </div>
+                <div class="product-info">
+                    <h3>طقم رياضي مريح</h3>
+                    <p class="price">650 ج.م</p>
+                    <div class="size-selector">
+                        <label>اختر المقاس:</label>
+                        <select class="size-select">
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">X-Large (XL)</option>
+                        </select>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('طقم رياضي مريح', 650, this)">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <a href="https://wa.me/" target="_blank" class="whatsapp-btn" title="تواصل معنا عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+        <span>تواصل معنا</span>
+    </a>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>سلة المشتريات 🛒</h3>
+                <span class="close-cart" onclick="toggleCartModal()">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart-msg">السلة فارغة حالياً</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-price">
+                    <span>الإجمالي:</span>
+                    <span id="totalAmount">0 ج.م</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة - متجر الأناقة للملابس</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
